@@ -1,27 +1,194 @@
-# BasicAngularFront
+# 🚀 CRUD Angular 17 + Angular Material
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.2.
+Aplicación frontend CRUD de usuarios usando Angular 17 moderno:
 
-## Development server
+* Standalone components
+* Signals
+* Nueva sintaxis (`@if`, `@for`)
+* Angular Material
+* API local con json-server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+---
 
-## Code scaffolding
+# 📦 1. Requisitos
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+* Node.js (>= 18)
+* Angular CLI
 
-## Build
+```bash
+npm install -g @angular/cli
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+---
 
-## Running unit tests
+# 🚀 2. Crear el proyecto
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+ng new crud-angular17 --standalone --routing --style=css
+cd crud-angular17
+```
 
-## Running end-to-end tests
+---
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+# 🎨 3. Instalar Angular Material
 
-## Further help
+```bash
+ng add @angular/material
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Opciones recomendadas:
+
+* Theme: cualquiera
+* Typography: Yes
+* Animations: Yes
+
+---
+
+# 🔌 4. Configuración importante
+
+### ✔ `app.config.ts`
+
+Aquí se configuran providers globales:
+
+```ts
+provideRouter(routes),
+provideHttpClient()
+```
+
+---
+
+### ✔ `main.ts`
+
+Bootstrap limpio:
+
+```ts
+bootstrapApplication(AppComponent, appConfig)
+```
+
+---
+
+# 📁 5. Estructura recomendada
+
+```
+src/app/
+│── core/
+│   └── services/
+│── shared/
+│   └── models/
+│── features/
+│   └── users/
+```
+
+---
+
+# 🧠 6. Generar componentes y servicios
+
+```bash
+ng generate component features/users --standalone
+ng generate service core/services/user
+```
+
+---
+
+# 🌐 7. API local (json-server)
+
+Instalar:
+
+```bash
+npm install -g json-server
+```
+
+Crear archivo `db.json`:
+
+```json
+{
+  "users": [
+    { "id": 1, "name": "Jorge", "email": "jorge@mail.com" }
+  ]
+}
+```
+
+Ejecutar API:
+
+```bash
+json-server --watch db.json
+```
+
+---
+
+# ▶️ 8. Ejecutar la app
+
+```bash
+ng serve
+```
+
+Abrir en navegador:
+
+```
+http://localhost:4200
+```
+
+---
+
+# ✅ 9. Funcionalidades implementadas
+
+* Crear usuario
+* Editar usuario
+* Eliminar usuario
+* Validación de formularios
+* Tabla con Angular Material
+* Estado con signals
+
+---
+
+# 🔥 10. Comandos útiles
+
+### Generar componente
+
+```bash
+ng g c nombre-componente --standalone
+```
+
+### Generar servicio
+
+```bash
+ng g s nombre-servicio
+```
+
+### Levantar proyecto
+
+```bash
+ng serve
+```
+
+### Build producción
+
+```bash
+ng build
+```
+
+---
+
+# ⚠️ Notas importantes (Angular 17)
+
+* ❌ No usar NgModules
+* ✅ Usar `standalone: true`
+* ✅ Usar `app.config.ts` para providers
+* ✅ Usar `inject()` en lugar de constructor (recomendado)
+* ✅ Usar signals para estado
+
+---
+
+# 🚀 11. Mejoras futuras
+
+* Usar `MatDialog` para formularios
+* Usar `MatSnackBar` para notificaciones
+* Manejar loading state con signals
+* Separar en componentes reutilizables
+* Implementar interceptors
+
+---
+
+# 👨‍💻 Autor
+
+Proyecto base para aprendizaje de Angular moderno 🚀
